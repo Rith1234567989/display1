@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robocon 2026 - Kung Fu Master Scoreboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+    <div class="overlay"></div>
+
+    <header>
+        <div class="logo-group">
+            <div class="logo">NPIC ROBOCON</div>
+            <div class="live-badge"><span>●</span> LIVE</div>
+        </div>
+        <div class="match-info">
+            <span class="match-type">QUALIFYING ROUND — ROBOCON 2026</span>
+            <span class="match-id" contenteditable="true" id="match-num">MATCH #00</span>
+        </div>
+        <button class="settings-btn" id="settingsTrigger">⚙️</button>
+    </header>
+
+    <main>
+        <!-- RED TEAM -->
+        <section class="team-panel red-team">
+            <div class="team-header">
+                <div class="team-logo-container">
+                    <img src="https://api.dicebear.com/7.x/identicon/svg?seed=red&backgroundColor=ff3e3e" alt="Red Logo"
+                        class="team-logo">
+                </div>
+                <div class="header-text">
+                    <div class="team-badge red">TEAM RED</div>
+                    <h2 contenteditable="false" id="red-name">NPIC UNIVERSITY</h2>
+                    <div class="team-quick-select">
+                        <button onclick="setTeamName('red', 'NPIC01')">NPIC01</button>
+                        <button onclick="setTeamName('red', 'NPIC02')">NPIC02</button>
+                        <button onclick="setTeamName('red', 'NPIC03')">NPIC03</button>
+                        <button onclick="setTeamName('red', 'NPIC UNIVERSITY')">NPIC UNIVERSITY</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="score-container">
+                <div class="score-display" id="red-score">000</div>
+                <div class="score-controls">
+                    <button class="btn btn-red" onclick="changeScore('red', 10)">+10</button>
+                    <button class="btn btn-red outline" onclick="changeScore('red', -10)">-10</button>
+                    <button class="btn btn-red" onclick="changeScore('red', 30)">+30</button>
+                    <button class="btn btn-red outline" onclick="changeScore('red', -30)">-30</button>
+                    <button class="btn btn-red" onclick="changeScore('red', 40)">+40</button>
+                    <button class="btn btn-red outline" onclick="changeScore('red', -40)">-40</button>
+                    <button class="btn btn-red" onclick="changeScore('red', 80)">+80</button>
+                    <button class="btn btn-red outline" onclick="changeScore('red', -80)">-80</button>
+                </div>
+            </div>
+
+            <div class="score-history" id="red-history">
+                <div class="history-item">Match Started</div>
+            </div>
+
+            <div class="team-footer-stats">
+                <div class="mini-stat">
+                    <label>KFS</label>
+                    <div class="stat-control-group">
+                        <button class="stat-btn" onclick="updateStat('red-kfs', -1)">-</button>
+                        <span id="red-kfs-val">0</span>
+                        <button class="stat-btn" onclick="updateStat('red-kfs', 1)">+</button>
+                    </div>
+                </div>
+                <div class="mini-stat">
+                    <label>R1</label>
+                    <div class="led-indicator" id="red-r1-led"></div>
+                </div>
+                <div class="mini-stat">
+                    <label>R2</label>
+                    <div class="led-indicator" id="red-r2-led"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CENTER DISPLAY -->
+        <section class="center-panel">
+            <div class="timer-container">
+                <div class="timer-phase" id="timer-phase">SET-UP TIME</div>
+                <div class="timer-display" id="timer">00:20</div>
+                <div class="timer-controls">
+                    <button id="start-btn" class="btn btn-primary">START</button>
+                    <button id="reset-btn" class="btn btn-secondary">RESET</button>
+                </div>
+            </div>
+
+            <div class="arena-grid">
+                <div class="grid-header">ARENA TIC-TAC-TOE RACK</div>
+                <div class="ttt-container">
+                    <div class="row-labels">
+                        <div class="row-label">TOP</div>
+                        <div class="row-label">MID</div>
+                        <div class="row-label">BOT</div>
+                    </div>
+                    <div class="ttt-grid" id="ttt-grid">
+                        <!-- Row 0: Top -->
+                        <div class="cell" data-row="0" data-col="0" id="cell-0-0"></div>
+                        <div class="cell" data-row="0" data-col="1" id="cell-0-1"></div>
+                        <div class="cell" data-row="0" data-col="2" id="cell-0-2"></div>
+                        <!-- Row 1: Middle -->
+                        <div class="cell" data-row="1" data-col="0" id="cell-1-0"></div>
+                        <div class="cell" data-row="1" data-col="1" id="cell-1-1"></div>
+                        <div class="cell" data-row="1" data-col="2" id="cell-1-2"></div>
+                        <!-- Row 2: Bottom -->
+                        <div class="cell" data-row="2" data-col="0" id="cell-2-0"></div>
+                        <div class="cell" data-row="2" data-col="1" id="cell-2-1"></div>
+                        <div class="cell" data-row="2" data-col="2" id="cell-2-2"></div>
+                    </div>
+                </div>
+                <div class="win-announcement" id="win-announcement">
+                    KUNG FU MASTER!
+                </div>
+            </div>
+        </section>
+
+        <!-- BLUE TEAM -->
+        <section class="team-panel blue-team">
+            <div class="team-header">
+                <div class="team-logo-container">
+                    <img src="https://api.dicebear.com/7.x/identicon/svg?seed=blue&backgroundColor=0088ff"
+                        alt="Blue Logo" class="team-logo">
+                </div>
+                <div class="header-text">
+                    <div class="team-badge blue">TEAM BLUE</div>
+                    <h2 contenteditable="false" id="blue-name">NPIC UNIVERSITY</h2>
+                    <div class="team-quick-select">
+                        <button onclick="setTeamName('blue', 'NPIC01')">NPIC01</button>
+                        <button onclick="setTeamName('blue', 'NPIC02')">NPIC02</button>
+                        <button onclick="setTeamName('blue', 'NPIC03')">NPIC03</button>
+                        <button onclick="setTeamName('blue', 'NPIC UNIVERSITY')">NPIC UNIVERSITY</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="score-container">
+                <div class="score-display" id="blue-score">000</div>
+                <div class="score-controls">
+                    <button class="btn btn-blue" onclick="changeScore('blue', 10)">+10</button>
+                    <button class="btn btn-blue outline" onclick="changeScore('blue', -10)">-10</button>
+                    <button class="btn btn-blue" onclick="changeScore('blue', 30)">+30</button>
+                    <button class="btn btn-blue outline" onclick="changeScore('blue', -30)">-30</button>
+                    <button class="btn btn-blue" onclick="changeScore('blue', 40)">+40</button>
+                    <button class="btn btn-blue outline" onclick="changeScore('blue', -40)">-40</button>
+                    <button class="btn btn-blue" onclick="changeScore('blue', 80)">+80</button>
+                    <button class="btn btn-blue outline" onclick="changeScore('blue', -80)">-80</button>
+                </div>
+            </div>
+
+            <div class="score-history" id="blue-history">
+                <div class="history-item">Match Started</div>
+            </div>
+
+            <div class="team-footer-stats">
+                <div class="mini-stat">
+                    <label>KFS</label>
+                    <div class="stat-control-group">
+                        <button class="stat-btn" onclick="updateStat('blue-kfs', -1)">-</button>
+                        <span id="blue-kfs-val">0</span>
+                        <button class="stat-btn" onclick="updateStat('blue-kfs', 1)">+</button>
+                    </div>
+                </div>
+                <div class="mini-stat">
+                    <label>R1</label>
+                    <div class="led-indicator" id="blue-r1-led"></div>
+                </div>
+                <div class="mini-stat">
+                    <label>R2</label>
+                    <div class="led-indicator" id="blue-r2-led"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="footer-stats">
+        <div class="stat-group red">
+            <label>KFS RED</label>
+            <div class="stat-value" id="red-kfs-val">0</div>
+            <div class="stat-controls">
+                <button onclick="updateStat('red-kfs', 1)">+</button>
+                <button onclick="updateStat('red-kfs', -1)">-</button>
+            </div>
+        </div>
+        <div class="stat-group blue">
+            <label>KFS BLUE</label>
+            <div class="stat-value" id="blue-kfs-val">0</div>
+            <div class="stat-controls">
+                <button onclick="updateStat('blue-kfs', 1)">+</button>
+                <button onclick="updateStat('blue-kfs', -1)">-</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
